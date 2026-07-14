@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Programme Batterie — Xavier</title>
+<style>
+  *{box-sizing:border-box; -webkit-tap-highlight-color:rgba(0,0,0,0);}
+  body{margin:0; background:#14171c; color:#e8eaed;
+       font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+       font-size:17px; line-height:1.5;}
+  header{padding:22px 20px 10px; text-align:center;}
+  header h1{margin:0; font-size:25px;}
+  header p{margin:6px 0 0; color:#9aa3af; font-size:14px;}
+  nav{display:-webkit-flex; display:flex; gap:8px; padding:12px 14px; overflow-x:auto;
+      position:-webkit-sticky; position:sticky; top:0; background:#14171c; z-index:10;
+      border-bottom:1px solid #333a45;}
+  nav button{-webkit-flex:1; flex:1; min-width:100px; padding:12px 8px; border:none; border-radius:12px;
+      background:#1e232b; color:#9aa3af; font-size:14px; font-weight:600; cursor:pointer; margin-right:6px;}
+  nav button.active{background:#f59e0b; color:#1a1a1a;}
+  main{max-width:840px; margin:0 auto; padding:16px 16px 80px;}
+  section{display:none;} section.visible{display:block;}
+  .card{background:#1e232b; border-radius:16px; padding:18px 18px 12px; margin-bottom:14px;
+        border:1px solid #333a45;}
+  .card h3{margin:0 0 4px; font-size:18px;}
+  .card .sub{color:#9aa3af; font-size:14px; margin-bottom:10px;}
+  .intro{background:#231f14; border:1px solid #4a3b12;}
+  .badge{display:inline-block; font-size:12px; font-weight:700; padding:3px 10px;
+         border-radius:20px; margin-right:6px; margin-bottom:4px;}
+  .b-a{background:#3b2f12; color:#fbbf24;} .b-g{background:#0f3b2e; color:#34d399;}
+  .b-funk{background:#2a2440; color:#a78bfa;} .b-rock{background:#3b1a1a; color:#f87171;}
+  .b-pop{background:#152a42; color:#60a5fa;} .b-world{background:#123b2a; color:#4ade80;}
+  .b-jazz{background:#33203b; color:#e879f9;} .b-metal{background:#2b2f36; color:#e5e7eb;}
+  label.chk{display:-webkit-flex; display:flex; -webkit-align-items:flex-start; align-items:flex-start;
+            padding:10px 4px; border-top:1px solid #333a45; cursor:pointer; font-size:16px;}
+  label.chk input{width:24px; height:24px; margin:2px 12px 0 0; -webkit-flex-shrink:0; flex-shrink:0;}
+  label.chk.done span{color:#9aa3af; text-decoration:line-through;}
+  .dur{color:#fbbf24; font-weight:700; white-space:nowrap;}
+  .code{color:#fbbf24; font-weight:700;}
+  .progress-wrap{background:#252b35; border-radius:10px; height:14px; margin:10px 0 16px; overflow:hidden;}
+  .progress-bar{height:100%; background:#f59e0b; width:0%; border-radius:10px;}
+  .ptxt{font-size:14px; color:#9aa3af; margin-bottom:4px;}
+  a{color:#fbbf24;}
+  table{width:100%; border-collapse:collapse; font-size:15px;}
+  th,td{padding:10px 6px; text-align:left; border-top:1px solid #333a45;}
+  th{color:#9aa3af; font-size:12px; text-transform:uppercase; border:none;}
+  input.bpm{width:64px; padding:8px; border-radius:8px; border:1px solid #333a45;
+            background:#252b35; color:#e8eaed; font-size:16px; text-align:center;}
+  .note{font-size:14px; color:#9aa3af; font-style:italic; margin-top:8px;}
+  .stars{color:#fbbf24; letter-spacing:2px;}
+  .tip{background:#252b35; border-left:4px solid #f59e0b; padding:10px 14px;
+       border-radius:0 10px 10px 0; margin:12px 0; font-size:15px;}
+  .exo{background:#252b35; border-radius:12px; padding:12px 14px; margin:10px 0; font-size:15px;}
+  .exo b.t{color:#fbbf24;}
+  .grid{font-family:Menlo,Consolas,monospace; font-size:14px; background:#14171c;
+        padding:8px 10px; border-radius:8px; margin:6px 0; overflow-x:auto; white-space:nowrap; color:#c9d1d9;}
+  h2.blk{font-size:15px; text-transform:uppercase; letter-spacing:1px; color:#fbbf24; margin:26px 0 10px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>🥁 Programme Batterie — Édition complète</h1>
+  <p>Xavier · Roland TD-4 · 100 % sans abonnement · juillet → décembre 2026</p>
+</header>
+
+<nav>
+  <button data-tab="p1" class="active">Phase 1<br>14–23 juil.</button>
+  <button data-tab="p2">Phase 2<br>15 août–déc.</button>
+  <button data-tab="exos">Exercices</button>
+  <button data-tab="songs">Morceaux</button>
+  <button data-tab="res">Ressources</button>
+  <button data-tab="track">Suivi</button>
+</nav>
+
+<main>
+<!-- ==================== PHASE 1 ==================== -->
+<section id="p1" class="visible">
+  <div class="card intro">
+    <h3>Stage intensif — 14 → 23 juillet</h3>
+    <div class="sub">10 jours · 2 h/jour · fondations solides + 4 morceaux + premières incursions reggae et jazz</div>
+    <p style="font-size:15px; margin:8px 0;">Structure quotidienne : <b>15′ échauffement</b> ·
+    <b>35′ coordination/technique</b> · <b>15′ lecture</b> (GrooveScribe) · <b>40′ morceau</b> ·
+    <b>15′ découverte ou jeu libre</b>. Les codes (<span class="code">C1</span>, <span class="code">F3</span>,
+    <span class="code">S1</span>…) renvoient à l'onglet <b>Exercices</b> où chaque exercice est décrit en détail.</p>
+    <div class="tip">Règle d'or : +5 bpm seulement après 2 minutes <b>sans faute et détendu</b>.
+    Deuxième règle : tout ce qui se joue s'écrit d'abord (ou se relit) dans GrooveScribe — la lecture
+    progresse en même temps que les mains.</div>
+  </div>
+  <div class="ptxt">Progression Phase 1 : <span id="p1pct">0 %</span></div>
+  <div class="progress-wrap"><div class="progress-bar" id="p1bar"></div></div>
+  <div id="p1days"></div>
+</section>
+
+<!-- ==================== PHASE 2 ==================== -->
+<section id="p2">
+  <div class="card intro">
+    <h3>Cycle long — 15 août → fin décembre (20 semaines, 5 blocs)</h3>
+    <div class="sub">5–6 séances/semaine · séance type : 10′ échauffement · 35′ technique du bloc · 15′ lecture · 45′ morceau · 15′ style ou libre</div>
+    <p style="font-size:15px;">
+    <span class="badge b-funk">Bloc A · Funk &amp; ghosts</span>
+    <span class="badge b-jazz">Bloc B · Jazz &amp; indépendance</span>
+    <span class="badge b-rock">Bloc C · Fills &amp; breaks</span>
+    <span class="badge b-world">Bloc D · Musiques du monde</span>
+    <span class="badge b-a">Bloc E · Grooves de légende</span></p>
+    <p style="font-size:15px;">Chaque bloc se termine par un test mesurable et un enregistrement.
+    Le cycle se clôt fin décembre par un concert personnel de 6 morceaux, comparé à l'enregistrement du 23 juillet.</p>
+  </div>
+  <div class="ptxt">Progression Phase 2 : <span id="p2pct">0 %</span></div>
+  <div class="progress-wrap"><div class="progress-bar" id="p2bar"></div></div>
+  <div id="p2weeks"></div>
+</section>
+
+<!-- ==================== EXERCICES ==================== -->
+<section id="exos">
+  <div class="card intro">
+    <h3>Bibliothèque d'exercices</h3>
+    <div class="sub">Toutes les consignes détaillées. Convention : MD = main droite, MG = main gauche, CC = caisse claire,
+    GC = grosse caisse, CH = charley, T1/T2/T3 = toms (aigu → basse). Grille d'une mesure en doubles-croches :
+    1 e &amp; a 2 e &amp; a 3 e &amp; a 4 e &amp; a.</div>
+  </div>
+  <div id="exolist"></div>
+</section>
+
+<!-- ==================== MORCEAUX ==================== -->
+<section id="songs">
+  <div class="card intro">
+    <h3>Répertoire — 12 morceaux, 6 styles</h3>
+    <div class="sub">Méthode : 1) écouter 2× en comptant les doubles-croches · 2) chercher la partition
+    (OnlineDrummer gratuit, TheDrumNinja) ou relever le groove dans GrooveScribe · 3) jouer à 80 % avec Moises
+    (batterie coupée) · 4) tempo réel par sections de 8-16 mesures · 5) morceau entier sans s'arrêter.</div>
+  </div>
+  <div id="songlist"></div>
+</section>
+
+<!-- ==================== RESSOURCES ==================== -->
+<section id="res">
+  <div class="card intro">
+    <h3>Boîte à outils — 100 % gratuite</h3>
+    <div class="sub">Tout fonctionne dans Safari ou avec des apps gratuites, iPad branché en audio sur la TD-4.</div>
+  </div>
+  <div id="reslist"></div>
+  <div class="card">
+    <h3>📚 Achats ponctuels facultatifs (aucun abonnement)</h3>
+    <p style="font-size:15px;">Si un jour tu veux des références papier/PDF, les classiques (10-25 € une fois) :
+    <b>Syncopation</b> (Ted Reed) — la bible de la lecture et de l'indépendance, utilisée en C6 ;
+    <b>Stick Control</b> (G.L. Stone) — le contrôle des mains ;
+    <b>Future Sounds</b> (David Garibaldi) — le funk linéaire ;
+    <b>The Art of Bop Drumming</b> (John Riley) — le jazz.
+    Rien d'obligatoire : le programme tient sans.</p>
+  </div>
+  <div class="card">
+    <h3>📲 Mettre cette page sur ton iPad (sans AirDrop)</h3>
+    <p style="font-size:15px;">Trois options, de la plus fiable à la plus simple :
+    <b>1)</b> Héberger le fichier sur un serveur web (GitHub Pages, serveur interne — deux minutes pour toi)
+    et l'ouvrir dans Safari : ajoute-le à l'écran d'accueil, les coches seront sauvegardées durablement.
+    <b>2)</b> Le déposer sur iCloud Drive / Google Drive / Dropbox et l'ouvrir depuis l'app sur l'iPad.
+    <b>3)</b> Te l'envoyer par e-mail et l'ouvrir depuis Mail (les coches risquent alors de ne pas être mémorisées —
+    la page reste utilisable en consultation).</p>
+  </div>
+</section>
+
+<!-- ==================== SUIVI ==================== -->
+<section id="track">
+  <div class="card intro">
+    <h3>Tempos de référence</h3>
+    <div class="sub">Mets à jour ton tempo max (propre, détendu, 2 min sans faute). Sauvegardé automatiquement si la page est ouverte dans un vrai navigateur.</div>
+    <table>
+      <tr><th>Exercice</th><th>Actuel</th><th>23 juil.</th><th>Fin déc.</th></tr>
+      <tbody id="tempoRows"></tbody>
+    </table>
+    <p class="note">Débits en doubles-croches sauf mention contraire. La propreté prime toujours sur la vitesse.</p>
+  </div>
+  <div class="card">
+    <h3>Jalons</h3>
+    <div id="milestones"></div>
+  </div>
+</section>
+</main>
+
+<script>
+// ================= DONNÉES =================
+var P1 = [
+ {j:1,d:"mar. 14 juil.",t:"Moteur binaire & état des lieux",items:[
+  ["15′","Frisé puis roulé en doubles-croches, 8 mesures chacun en alternance, 70→90 bpm (+5 par palier propre). Noter les max dans Suivi — ce sera ta référence de départ."],
+  ["35′","Exo C1 (grille grosse caisse), positions 1 à 8 : 4 mesures par position à 80 bpm, enchaînées sans pause. Les positions sur « a » sont les plus dures : y passer le double de temps."],
+  ["15′","Écrire la grille C1 (positions 1-8) dans GrooveScribe, puis la rejouer en lisant la partition, métronome activé."],
+  ["40′","Morceau — Superstition (Stevie Wonder) : écouter 2× en comptant « 1-e-&-a », repérer le pattern de charley. Puis groove de base (sans ghosts) avec Moises, batterie coupée, à 80 % du tempo."],
+  ["15′","Jeu libre : improviser des grooves en réutilisant les positions de GC du jour."]]},
+ {j:2,d:"mer. 15 juil.",t:"Grille complète & charley en doubles-croches",items:[
+  ["15′","Exo C5, étapes 1 et 2 (paradiddle : accents sur caisse claire, puis orchestré charley/caisse avec GC en noires). Lire la consigne complète dans Exercices — chaque étape y est détaillée."],
+  ["35′","C1 positions 9 à 16, puis Exo C2 : construire 4 combinaisons de 2 grosses caisses par mesure dans GrooveScribe et les jouer 8 mesures chacune, 80→90 bpm."],
+  ["15′","Jouer à vue 4 grooves du menu « Grooves » intégré à GrooveScribe (choisir des patterns avec GC syncopée)."],
+  ["40′","Superstition : passer au charley en doubles-croches à une main (MD), intégrer la CC sur 2 et 4. 85 % du tempo."],
+  ["15′","Découverte reggae — Exo S1 (one drop) à 70 bpm. Sensation étrange garantie : il ne se passe RIEN sur le temps 1."]]},
+ {j:3,d:"jeu. 16 juil.",t:"Ghost notes sérieuses",items:[
+  ["15′","Frisé avec accent déplacé : accent sur le 1er coup pendant 8 mesures, puis sur le 2e, le 3e, le 4e. Geste : accent = poignet, ghost = doigts, baguette à 2-3 cm de la peau."],
+  ["35′","Exo G1 puis G2 : intégrer les ghosts au groove en EXAGÉRANT le contraste (accents très forts, ghosts à peine audibles). 70→85 bpm. S'enregistrer 1 min et vérifier que les ghosts s'entendent à peine."],
+  ["15′","Écrire G2 dans GrooveScribe (il gère les ghost notes), puis créer 2 variantes en déplaçant les ghosts."],
+  ["40′","Superstition : ajouter les ghosts, monter vers 90-95 % du tempo par sections de 8 mesures."],
+  ["15′","Jeu libre funk sur backing track (YouTube : « funk backing track 95 bpm »)."]]},
+ {j:4,d:"ven. 17 juil.",t:"Pied gauche & moteur 4 membres",items:[
+  ["15′","Roulé + paradiddle aux tempos max notés au Suivi."],
+  ["35′","Exo C4 (pied gauche) : charley au pied sur 2/4, puis sur les noires, puis sur les « & », sous ride + CC + GC. Finir par le « moteur 4 membres » complet, 3 min non-stop à 90 bpm."],
+  ["15′","Écrire C4 dans GrooveScribe et lire 2 variantes."],
+  ["40′","Morceau — Back in Black (AC/DC) : groove (placement « derrière le temps ») + les fills exacts du morceau. Chercher la partition gratuite (OnlineDrummer/TheDrumNinja) ou relever à l'oreille. 85 %."],
+  ["15′","Découverte jazz — Exo J1 (ride swing + charley pied 2/4), 5 min à 100 bpm en comptant à voix haute."]]},
+ {j:5,d:"sam. 18 juil.",t:"Fills : le système 3+1",items:[
+  ["15′","Frisé autour des toms : CC→T1→T2→T3 en montée/descente continue, 4 coups par surface."],
+  ["35′","Fills F1 à F4, chacun en boucle « 3 mesures de groove + 1 mesure de fill », crash+GC sur le 1 du retour. 80→95 bpm. L'objectif n'est pas le fill : c'est le RETOUR au groove sans décalage."],
+  ["15′","Écrire F1-F4 dans GrooveScribe pour les mémoriser visuellement."],
+  ["40′","Back in Black : tempo réel, fills en place, plage entière."],
+  ["15′","Jeu libre : improviser des fills en gardant strictement la boucle 3+1."]]},
+ {j:6,d:"dim. 19 juil.",t:"Ternaire : triolets & six-stroke roll",items:[
+  ["15′","Frisé en triolets, accent tous les 3 coups (la main qui accentue alterne — bon révélateur de déséquilibre G/D)."],
+  ["35′","F5 (six-stroke roll) et F6 (triolets descendants) en boucle 3+1. Puis premier shuffle : CH ternaire « 1-a 2-a 3-a 4-a », CC 2/4, GC 1/3, à 90 bpm."],
+  ["15′","GrooveScribe en mode 1/8 triplets : écrire le shuffle et 2 fills ternaires."],
+  ["40′","Morceau — Is This Love (Bob Marley) : Exo S1 appliqué, cross-stick (rimshot doux) précis. Tempo réel rapidement — c'est lent, mais la précision du placement s'entend impitoyablement."],
+  ["15′","Écoute active : 3 morceaux one drop (Marley, Peter Tosh) en repérant rim/GC sur le 3."]]},
+ {j:7,d:"lun. 20 juil.",t:"Précision métronomique",items:[
+  ["15′","Exo C5, étapes 3 et 4 (paradiddle : MD sur ride + charley pied, puis accents déplacés sur les toms)."],
+  ["35′","Jeu avec/sans clic : 8 mesures avec métronome, 8 mesures clic coupé, vérifier le recalage au retour. Puis exercice roi : clic sur 2 et 4 uniquement (le clic devient la caisse claire). 90 puis 110 bpm."],
+  ["15′","GrooveScribe avec « auto speed up » (+5 bpm/2 min) sur un groove 16th."],
+  ["40′","Morceau — Billie Jean (Michael Jackson) : LE test de régularité. Groove nu, zéro variation autorisée, 4 minutes. S'enregistrer et comparer à l'original avec Moises."],
+  ["15′","Jeu libre."]]},
+ {j:8,d:"mar. 21 juil.",t:"Lecture-coordination (méthode Syncopation)",items:[
+  ["15′","Circuit frisé/roulé/paradiddle : 3 min chacun aux tempos max du Suivi."],
+  ["35′","Exo C6 : écrire 4 lignes syncopées d'une mesure (CC seule) dans GrooveScribe, les jouer sous le ride en croches avec GC 1/3. Puis transférer les MÊMES lignes à la grosse caisse sous un groove complet."],
+  ["15′","2 nouvelles lignes syncopées, à vue, sans préparation."],
+  ["40′","Billie Jean entier au tempo réel + réviser Superstition."],
+  ["15′","Écoute active : Cissy Strut (The Meters) — taper la pulsation, repérer les syncopes. C'est ton chantier de la rentrée."]]},
+ {j:9,d:"mer. 22 juil.",t:"Enchaînements & endurance",items:[
+  ["15′","Échauffement léger, tempos de croisière."],
+  ["35′","Le « médley technique » : 8 mesures groove rock à 120 → 8 mesures funk ghosts à 95 → 8 mesures one drop à 75 → 8 mesures shuffle à 100, SANS S'ARRÊTER entre les styles. 3 tours complets. C'est le juge de paix de la semaine."],
+  ["15′","Relire à vue tous les grooves écrits depuis J1 dans GrooveScribe."],
+  ["40′","Répétition générale : les 4 morceaux, un passage complet chacun."],
+  ["15′","Jeu libre plaisir."]]},
+ {j:10,d:"jeu. 23 juil.",t:"Mini-concert & bilan",items:[
+  ["15′","Échauffement léger."],
+  ["45′","MINI-CONCERT : les 4 morceaux enchaînés comme en conditions réelles, ENREGISTRÉ (dictaphone iPad près du module, ou sortie casque TD-4 vers un enregistreur). Garder précieusement ce fichier : c'est le point de comparaison de décembre."],
+  ["20′","Écoute critique : noter 3 forces et 3 faiblesses (tempo stable ? ghosts audibles ? retours de fills propres ? nuances ?)."],
+  ["25′","Retravailler immédiatement la faiblesse n°1."],
+  ["15′","Mettre à jour tous les tempos du Suivi + jeu plaisir pour finir."]]}
+];
+
+var P2 = [
+ {s:1,d:"15–23 août",b:"A",bc:"b-funk",t:"Reprise & remise en route",obj:[
+  "Retrouver les tempos du 23/07 : circuit frisé/roulé/paradiddle 10′ par jour, vérifier au Suivi",
+  "C1 complet (16 positions) à 90 bpm + C2 : 8 combinaisons de 2 GC construites dans GrooveScribe",
+  "G2 propre à 90 bpm, contraste accents/ghosts vérifié à l'enregistrement",
+  "Réviser les 4 morceaux de juillet, un par jour",
+  "Écoute active : 3 morceaux funk (James Brown, The Meters, Herbie Hancock) en comptant les doubles-croches"]},
+ {s:2,d:"24–30 août",b:"A",bc:"b-funk",t:"Funk linéaire",obj:[
+  "Exos G4 et G5 (grooves linéaires — aucune frappe simultanée) : lents d'abord (70), puis 85-90 bpm",
+  "Morceau — Cissy Strut (The Meters) : structure + groove principal à 80 %",
+  "Lecture : 4 grooves 16th à vue chaque jour (GrooveScribe, menu Grooves)",
+  "Entretien jazz : J1 (ride + pied) 10′, deux fois dans la semaine"]},
+ {s:3,d:"31 août–6 sept.",b:"A",bc:"b-funk",t:"Charley 16th & ouvertures",obj:[
+  "Exo C3 (charley doubles-croches à une main + grille GC) positions 1-8 à 85 bpm",
+  "Ouvertures de charley sur « & » puis sur « a » dans un groove 16th — fermeture nette avec le pied",
+  "Morceau — Chameleon (Herbie Hancock) : le groove principal à 80 %",
+  "Cissy Strut au tempo réel, feel « laid back » (légèrement derrière le clic)"]},
+ {s:4,d:"7–13 sept.",b:"A",bc:"b-funk",t:"Bilan bloc A",obj:[
+  "Étude G3 (d'après Funky Drummer) : groove complet et stable à 90-95 bpm",
+  "TEST : G2 + ouvertures de charley, 2 min sans faute à 95 bpm → noter au Suivi",
+  "Enregistrer Cissy Strut ou Chameleon, écoute critique notée",
+  "Mettre à jour le Suivi"]},
+ {s:5,d:"14–20 sept.",b:"B",bc:"b-jazz",t:"Jazz : le ride avant tout",obj:[
+  "J1 à 5 tempos (90/110/130/150/170 bpm), 5 min chacun — le swing vient du ride, pas du reste",
+  "Écoute : Kind of Blue (Miles Davis) — suivre le ride de Jimmy Cobb, battre le charley 2/4 avec le pied",
+  "J2, lignes 1 et 2 (comping caisse claire sous le ride)",
+  "Morceau parallèle — Can't Stop (RHCP) : démarrage à 75 % (on garde une jambe dans le rock)"]},
+ {s:6,d:"21–27 sept.",b:"B",bc:"b-jazz",t:"Comping",obj:[
+  "J2 lignes 3-4, puis comping improvisé : la CC « répond » au ride sans jamais le déstabiliser",
+  "J3 : grosse caisse en feathering (effleurée, presque inaudible) + accents ponctuels",
+  "Shuffle blues complet + fills ternaires F5-F6 en boucle 3+1",
+  "Can't Stop : monter vers 85-90 %"]},
+ {s:7,d:"28 sept.–4 oct.",b:"B",bc:"b-jazz",t:"Indépendance niveau 2",obj:[
+  "C6 en ternaire : lignes syncopées à la CC sous le ride SWING (le grand écart de la coordination)",
+  "J4 (valse jazz 3/4) : pattern de base + 2 variations",
+  "Can't Stop au tempo réel, ghosts des couplets précis",
+  "Écoute : un standard médium (Autumn Leaves) en battant le charley sur 2/4"]},
+ {s:8,d:"5–11 oct.",b:"B",bc:"b-jazz",t:"Bilan bloc B",obj:[
+  "TEST : 12 mesures de swing à 140 bpm avec comping improvisé, sans décrocher → Suivi",
+  "Enregistrer 32 mesures de swing + 16 mesures de shuffle, écoute critique",
+  "Can't Stop enregistré en entier",
+  "Mettre à jour le Suivi"]},
+ {s:9,d:"12–18 oct.",b:"C",bc:"b-rock",t:"Fills niveau 2",obj:[
+  "F5 transposé en doubles-croches (plus seulement en sextolets) — précision des doubles",
+  "F4 + 2 variantes personnelles de fills linéaires avec GC, écrites dans GrooveScribe",
+  "Morceau — Everlong (Foo Fighters) : couplet/refrain à 80 %. L'endurance commence",
+  "Boucle 3+1 systématique à 3 tempos (85/100/115)"]},
+ {s:10,d:"19–25 oct.",b:"C",bc:"b-rock",t:"Débits mélangés",obj:[
+  "Fills mixtes : 2 temps en doubles-croches + 2 temps en triolets dans le MÊME fill (changement de débit)",
+  "Flas et drags intégrés aux fills (F7 enrichi : fla sur le premier coup)",
+  "Everlong à 90 % par blocs de 16 mesures, pauses courtes",
+  "Lecture : fills notés à vue dans GrooveScribe (mode mixte)"]},
+ {s:11,d:"26 oct.–1 nov.",b:"C",bc:"b-rock",t:"Breaks, stops & pickups",obj:[
+  "F8 (breaks unisson + silences comptés) : silences de 1, 2 puis 4 temps — compter à voix haute, reprise parfaite",
+  "Pickup fills : fills qui démarrent sur le « & de 3 » et amènent le 1 suivant",
+  "Morceau — Time Is Running Out (Muse) : dynamiques couplet (retenu) / refrain (lâché)",
+  "Everlong : continuer à monter le tempo"]},
+ {s:12,d:"2–8 nov.",b:"C",bc:"b-rock",t:"Bilan bloc C",obj:[
+  "Solo structuré de 8 mesures : question (4 mesures) / réponse (4 mesures), 3 versions enregistrées",
+  "TEST : 8 fills différents enchaînés en boucle 3+1 à 110 bpm sans décrocher → Suivi",
+  "Everlong : tempo réel (158) au moins sur un couplet + refrain complet",
+  "Mettre à jour le Suivi"]},
+ {s:13,d:"9–15 nov.",b:"D",bc:"b-world",t:"Reggae approfondi",obj:[
+  "S1/S2/S3 (one drop, rockers, steppers) : les 3 grooves propres à tempo lent — le placement doit être PARFAIT",
+  "Charley reggae : croches avec accents sur les contretemps + ouvertures brèves sur le « & »",
+  "Réviser Is This Love + monter Could You Be Loved (rockers, plus rapide)",
+  "Écoute : Carlton Barrett (Bob Marley), Sly Dunbar (Black Uhuru) — deux écoles du one drop"]},
+ {s:14,d:"16–22 nov.",b:"D",bc:"b-world",t:"Afro-cubain",obj:[
+  "S4 : clave son 3-2 puis 2-3 en cross-stick, en boucle jusqu'à ce qu'elle tourne toute seule",
+  "Cascara (MD sur le corps de la ride ou le rim) PAR-DESSUS la clave (MG) : le duo mains classique",
+  "S5 : bembé 12/8 — cloche à la ride bell, GC et charley pied dessous",
+  "Écoute : salsa/timba au choix, chanter la clave par-dessus"]},
+ {s:15,d:"23–29 nov.",b:"D",bc:"b-world",t:"Afrobeat & 12/8 africain",obj:[
+  "S6 : groove afrobeat (d'après Tony Allen) — charley 16th allégé, CC qui « parle » en ghosts, GC en conversation",
+  "Bembé complet : ajouter CC et toms sous la cloche 12/8, improviser des réponses",
+  "Improvisation libre en 12/8 sur backing track (YouTube : « afrobeat backing track »)",
+  "Écoute : Fela Kuti (Water No Get Enemy, Zombie) — la batterie EST la mélodie"]},
+ {s:16,d:"30 nov.–6 déc.",b:"D",bc:"b-world",t:"Bilan bloc D",obj:[
+  "MÉDLEY 4 styles enregistré : 8 mesures reggae → afro-cubain → afrobeat → funk, transitions propres",
+  "Choisir ton style préféré du bloc et transcrire 4 mesures d'un vrai morceau dans GrooveScribe",
+  "Réviser 2 morceaux du répertoire au choix",
+  "Mettre à jour le Suivi"]},
+ {s:17,d:"7–13 déc.",b:"E",bc:"b-a",t:"Shuffle & half-time shuffle",obj:[
+  "Shuffle classique à 3 tempos, puis half-time shuffle : CC sur le 3 seulement, ghosts en triolets autour",
+  "Étude Purdie : les ghosts ternaires « respirent » entre les coups de charley — lent, très lent d'abord",
+  "Morceau — Rosanna (Toto), version squelette (sans les ghosts) à 70 %",
+  "Écoute : Rosanna, Babylon Sisters, Home at Last (Bernard Purdie / Jeff Porcaro)"]},
+ {s:18,d:"14–20 déc.",b:"E",bc:"b-a",t:"Les grooves de légende",obj:[
+  "Rosanna : réintroduire les ghosts progressivement, viser 80-85 %",
+  "Fifty Ways to Leave Your Lover (Steve Gadd) : étude du groove en version adaptée — le charley pied gauche travaille",
+  "Choisir les 6 morceaux du set final et lister les points faibles de chacun",
+  "Lecture : transcriptions des 2 grooves (OnlineDrummer / TheDrumNinja)"]},
+ {s:19,d:"21–27 déc.",b:"E",bc:"b-a",t:"Générale",obj:[
+  "Set final : les 6 morceaux enchaînés, 2 passages complets dans la semaine",
+  "Transitions et départs : compter les départs à voix haute, aucune hésitation tolérée",
+  "Peaufiner le solo 8 mesures de la S12",
+  "Endurance : Everlong en entier"]},
+ {s:20,d:"28 déc.–3 janv.",b:"E",bc:"b-a",t:"Concert de fin d'année",obj:[
+  "LE CONCERT : 6 morceaux + solo, enregistré (audio, voire vidéo)",
+  "Écoute comparative avec l'enregistrement du 23 juillet — mesurer le chemin parcouru",
+  "Bilan complet du Suivi : tous les tempos, tous les jalons",
+  "Définir le cap 2027 : jouer en groupe ? double pédale ? jazz approfondi ? quelques cours ponctuels de recadrage ?"]}
+];
+
+var EXOS = [
+ {g:"Coordination",items:[
+  {c:"C1",t:"Grille grosse caisse (16 positions)",d:"MD : charley en croches. MG : caisse claire sur 2 et 4. La GC se place successivement sur CHACUNE des 16 doubles-croches de la mesure (1, e, &, a, 2, e, &, a, 3…). 4 mesures par position, sans pause entre les positions. 80→100 bpm. C'est l'exercice fondateur : toute la liberté du pied droit vient de là.",
+   grid:"CH : x·x·x·x·x·x·x·x  (croches)\nCC : ····2·······4···\nGC : position 1, puis e, puis &, puis a, etc."},
+  {c:"C2",t:"Combinaisons de 2 grosses caisses",d:"Même dispositif que C1, mais 2 GC par mesure. Construire 8 combinaisons dans GrooveScribe en piochant des positions éloignées (ex. « 1 + a de 2 », « e de 1 + & de 3 », « a de 2 + e de 4 »). 8 mesures par combinaison. Les combinaisons qui encadrent la CC (juste avant/après 2 ou 4) sont prioritaires : ce sont les plus musicales et les plus dures."},
+  {c:"C3",t:"Charley 16th une main + grille",d:"Comme C1 mais la MD joue les DOUBLES-CROCHES au charley (une seule main, poignet souple, rebond). Refaire les 16 positions de GC dessous. 70→90 bpm. Ajouter ensuite un accent MD sur chaque temps pour structurer."},
+  {c:"C4",t:"Pied gauche (charley au pied)",d:"Base : MD ride en croches, MG caisse claire 2/4, GC sur 1 et 3. Le pied gauche joue le charley : d'abord sur 2 et 4 (avec la CC), puis sur les 4 noires, puis sur les « & ». Finir par 3 min non-stop du « moteur 4 membres » (ride croches + CC 2/4 + GC 1/3 + CH pied noires) à 90 bpm."},
+  {c:"C5",t:"Paradiddle orchestré (4 étapes)",d:"Étape 1 — CC seule : RLRR LRLL en doubles-croches, accent sur le 1er coup de chaque groupe (donc alternativement R et L). Étape 2 — MD au charley, MG reste sur la CC, GC sur les noires. Le pattern devient : CH-cc-CH-CH / cc-CH-cc-cc (majuscules = MD). L'accent MD tombe sur le temps : appuie-le ; le reste se joue piano. Étape 3 — MD passe sur la ride, le charley au PIED reprend 2 et 4. Étape 4 — les accents migrent sur les toms : l'accent R se joue sur T1, l'accent L sur T2, tout le reste reste sur CC/ride. 60→90 bpm par étape.",
+   grid:"Ét.2 : R L R R L R L L\n      CH cc CH CH cc CH cc cc\nGC  : 1       2       3       4"},
+  {c:"C6",t:"Syncopation (lecture-indépendance)",d:"Écrire dans GrooveScribe 4 lignes syncopées d'une mesure (uniquement des notes de CC : croches, doubles, contretemps, liaisons). Niveau 1 : jouer la ligne à la CC sous le ride en croches + GC 1/3. Niveau 2 : transférer la ligne à la GC sous un groove complet (CH croches + CC 2/4). Niveau 3 (bloc B) : idem sous le ride SWING avec charley pied 2/4. C'est l'adaptation libre de la méthode Syncopation de Ted Reed — le meilleur investissement lecture+indépendance qui existe."}]},
+ {g:"Ghosts & funk",items:[
+  {c:"G1",t:"Accents/ghosts sur caisse claire",d:"Doubles-croches continues à la CC, mains alternées. Accents UNIQUEMENT sur 2 et 4 (poignet), tout le reste en ghosts (doigts, baguette à 2-3 cm de la peau). Le contraste doit être énorme : fort/à-peine-audible, rien entre les deux. 60→85 bpm."},
+  {c:"G2",t:"Groove ghost standard",d:"CH croches, GC sur 1 et « & de 3 », CC : accents 2 et 4 + ghosts sur « e de 2 » et « e de 4 ». Jouer 4 mesures, puis déplacer les ghosts (« a de 1 », « a de 3 »…) pour créer des variantes. 70→95 bpm.",
+   grid:"     1 e & a 2 e & a 3 e & a 4 e & a\nCH : x   x   x   x   x   x   x   x\nCC :         A g           A g\nGC : o           o   (& de 3)"},
+  {c:"G3",t:"Étude type « Funky Drummer »",d:"Version d'étude inspirée du break de Clyde Stubblefield : CH en doubles-croches (une main ou deux), GC sur 1 et « a de 2 », CC accents 2/4 + ghosts sur « e de 2 » et « a de 3 », ouverture de charley sur « & de 4 ». Monter pièce par pièce : CH+GC, puis +accents, puis +ghosts, puis +ouverture. 85→95 bpm."},
+  {c:"G4",t:"Linéaire 1",d:"Aucune frappe simultanée — chaque double-croche est jouée par UN seul membre. Séquence (16 cases) : GC-ch-ch-gh | CC-ch-ch-GC | ch-gh-ch-ch | CC-ch-GC-ch (ch = charley, gh = ghost CC, CC = accent). Lent (70), puis 85-90. Le son doit être une seule ligne fluide, comme une phrase."},
+  {c:"G5",t:"Linéaire 2 (hémiole RLK)",d:"Répéter le groupe de 3 : MD charley – MG caisse (ghost) – GC, en doubles-croches continues. Le groupe de 3 sur un débit de 4 crée un décalage qui tourne sur 3 temps. Accentuer la MD chaque fois qu'elle retombe sur un temps. Hypnotique et excellent pour l'oreille rythmique."}]},
+ {g:"Jazz",items:[
+  {c:"J1",t:"Ride swing + pied gauche",d:"Pattern ride : « 1… 2-pa 3… 4-pa » — noires sur 1 et 3, et sur 2 et 4 la noire est suivie de la DERNIÈRE croche du triolet (le « pa »). Charley au pied sur 2 et 4, net. Compter à voix haute. Le swing, c'est 80 % ce pattern : soigner le rebond, le son doit « chanter ».",
+   grid:"Ride : 1       2  (pa) 3       4  (pa)\nCH-p :         x               x"},
+  {c:"J2",t:"Comping caisse claire (4 lignes)",d:"Sous J1 inchangé, la CC joue piano : Ligne 1 — un coup sur le « pa » de 1. Ligne 2 — coups sur 2 et sur le « pa » de 3. Ligne 3 — un coup sur 4 seulement (l'art de l'attente). Ligne 4 — phrase de 2 mesures : « pa » de 2, puis 1 de la mesure suivante. Chaque ligne 8 mesures, puis mélanger librement. Le comping COMMENTE le ride, il ne le concurrence jamais."},
+  {c:"J3",t:"Feathering grosse caisse",d:"Sous J1+J2 : la GC effleure les 4 noires, presque inaudible (« feather » = plume). Elle se sent plus qu'elle ne s'entend. Ajouter ponctuellement un VRAI accent de GC pour marquer une fin de phrase (1 par 4 mesures max)."},
+  {c:"J4",t:"Valse jazz (3/4)",d:"Ride : « 1… 2-pa 3 » (le pattern swing adapté à 3 temps). Charley pied sur 2 (puis sur 2 ET 3 en variation). GC légère sur 1. Variations : CC sur le « pa » de 2, puis petites phrases de comping comme en J2."}]},
+ {g:"Fills & breaks",items:[
+  {c:"F1",t:"Descente simple",d:"Doubles-croches RLRL : 4 coups CC, 4 coups T1, 4 coups T2, 4 coups T3. Crash+GC sur le 1 suivant. La régularité du débit pendant le changement de surface est TOUT l'exercice."},
+  {c:"F2",t:"Descente par 2",d:"2 coups par surface : CC-CC-T1-T1-T2-T2-T3-T3 sur 2 temps, joué 2 fois dans la mesure. Plus dur que F1 : les mains changent de surface 2 fois plus souvent."},
+  {c:"F3",t:"Paradiddle sur les fûts",d:"RLRR LRLL en doubles-croches : les accents (1er coup de chaque groupe) se jouent sur les toms (R→T1, L→T2), tous les autres coups restent sur la CC. Le fill sonne complexe alors que les mains font un pattern connu."},
+  {c:"F4",t:"Linéaire avec grosse caisse",d:"Groupe de 3 répété : MD(CC) - MG(T1) - GC, en doubles-croches continues sur la mesure. Le groupe de 3 sur débit de 4 fait « tourner » le fill. Finir crash+GC sur le 1."},
+  {c:"F5",t:"Six-stroke roll",d:"RLLRRL en sextolets (6 coups par temps) : accents sur le premier R et le dernier L, à jouer sur les toms ; les doubles centraux (LL-RR) restent sur la CC, en rebond. Un temps, puis 2, puis la mesure entière. Le fill le plus rentable du répertoire : spectaculaire et économique."},
+  {c:"F6",t:"Triolets descendants",d:"Un triolet par surface : CC (1), T1 (2), T2 (3), T3 (4). Mains alternées en continu (le triolet inverse le lead à chaque temps). Crash sur le 1 suivant."},
+  {c:"F7",t:"Pickup d'un temps",d:"Le groove s'arrête sur le « 4 », le fill occupe seulement « e-&-a » de 4 : trois coups CC-T1-T2 → crash+GC sur 1. Version enrichie : fla sur le premier coup. Court, efficace, utilisable partout — le fill à sortir quand on doute."},
+  {c:"F8",t:"Breaks unisson & silences",d:"Crash+GC sur le 1, puis SILENCE (1, 2 puis 4 temps selon le niveau) en comptant à voix haute, reprise pile sur le temps prévu avec F7 en pickup. Le silence est une figure rythmique à part entière : c'est lui qui fait les breaks de Superstition ou de Cissy Strut."}]},
+ {g:"Styles du monde",items:[
+  {c:"S1",t:"Reggae — One drop",d:"Le temps 1 est VIDE (c'est sa signature). Cross-stick (baguette couchée sur le rim) + GC ENSEMBLE sur le 3. Charley en croches, accents sur les contretemps « & ». 60-75 bpm. Tout est dans la profondeur du 3 et la légèreté du charley.",
+   grid:"     1   &   2   &   3   &   4   &\nCH : x   X   x   X   x   X   x   X\nCC :                 rim\nGC :                 o"},
+  {c:"S2",t:"Reggae — Rockers",d:"Comme S1 mais la GC joue les 4 noires (four on the floor), cross-stick toujours sur 3. Plus moderne, plus lourd (Sly Dunbar). Les accents de charley restent sur les contretemps."},
+  {c:"S3",t:"Reggae — Steppers",d:"GC sur les 4 noires + charley en doubles-croches allégées (accents contretemps) + rim sur 3. La machine à transe de Burning Spear. Endurance du poignet droit."},
+  {c:"S4",t:"Clave & tumbao (afro-cubain)",d:"Clave son 3-2 en cross-stick : coups sur 1, « & de 2 », 4 (mesure 1) puis 2, 3 (mesure 2). La jouer en boucle jusqu'à ce qu'elle tourne sans y penser. Puis GC tumbao simple dessous : « & de 2 » et 4. Ensuite cascara à la MD (sur rim ou corps de la ride) par-dessus la clave MG.",
+   grid:"Clave 3-2 (2 mesures) :\nM1 : 1 · · · · & · · · · 4 · (3 coups)\nM2 : · · 2 · 3 · · · (2 coups)"},
+  {c:"S5",t:"Bembé (12/8 africain)",d:"Cloche (ride bell) : le pattern standard sur 12 croches : 1 · 3 · 5 6 · 8 · 10 · 12 (compter les 12 croches du cycle). GC sur les temps 1 et 3 du 4 temps ternaire, charley pied sur 2 et 4. Quand la cloche tourne, improviser des réponses aux toms."},
+  {c:"S6",t:"Afrobeat (d'après Tony Allen)",d:"Le principe : personne ne joue fort, tout le monde parle. CH doubles-croches allégées avec ouvertures sur des « & » choisis, CC uniquement en ghosts + un rim ponctuel, GC en phrases courtes qui répondent au charley (jamais les 4 noires). Construire le groove pièce par pièce sur 2 mesures et le faire tourner 5 min. Écouter Water No Get Enemy avant de jouer."}]}
+];
+
+var SONGS = [
+ {t:"Back in Black",a:"AC/DC",cl:"b-rock",st:"Rock",n:2,w:"Placement derrière le temps, fills exacts. Phase 1 — J4-J5."},
+ {t:"Is This Love",a:"Bob Marley",cl:"b-world",st:"Reggae",n:2,w:"One drop, cross-stick, placement parfait à tempo lent. Phase 1 — J6."},
+ {t:"Billie Jean",a:"Michael Jackson",cl:"b-pop",st:"Pop",n:2,w:"Régularité métronomique absolue, 4 min sans variation. Phase 1 — J7-J8."},
+ {t:"Superstition",a:"Stevie Wonder",cl:"b-funk",st:"Funk",n:3,w:"Charley 16th une main + ghosts. Le passage obligé. Phase 1 — J1-J3."},
+ {t:"Time Is Running Out",a:"Muse",cl:"b-metal",st:"Rock moderne",n:2,w:"Dynamiques contrastées couplet/refrain. Bloc C."},
+ {t:"Cissy Strut",a:"The Meters",cl:"b-funk",st:"Funk N.-Orléans",n:3,w:"Syncopes, silences, feel laid-back. Bloc A."},
+ {t:"Chameleon",a:"Herbie Hancock",cl:"b-funk",st:"Funk",n:3,w:"Groove 16th hypnotique, ouvertures de charley. Bloc A."},
+ {t:"Can't Stop",a:"Red Hot Chili Peppers",cl:"b-funk",st:"Funk rock",n:3,w:"Ghosts + indépendance + énergie constante. Bloc B (fil rock)."},
+ {t:"Everlong",a:"Foo Fighters",cl:"b-metal",st:"Rock moderne",n:3,w:"Endurance : doubles-croches au charley à 158 bpm. Bloc C."},
+ {t:"Funky Drummer",a:"James Brown",cl:"b-funk",st:"Funk",n:4,w:"LE break le plus samplé de l'histoire. Étude G3, bloc A — version complète quand tu veux un défi."},
+ {t:"Rosanna",a:"Toto",cl:"b-jazz",st:"Half-time shuffle",n:4,w:"Le groove de Porcaro : ghosts ternaires + half-time. Bloc E, en deux étapes."},
+ {t:"Fifty Ways to Leave Your Lover",a:"Paul Simon",cl:"b-jazz",st:"Groove Gadd",n:4,w:"Le groove militaire-funky de Steve Gadd, charley pied gauche compris. Bloc E — défi final."}
+];
+
+var RES = [
+ {n:"GrooveScribe",u:"https://montulli.github.io/GrooveScribe/",d:"L'outil central du programme : écrire, lire, écouter tous les grooves et fills ; ghost notes, triolets, métronome intégré et « auto speed up » (+5 bpm/2 min). Gratuit, dans Safari, aucun compte.",tag:"Central"},
+ {n:"OnlineDrummer — partitions gratuites",u:"https://www.onlinedrummer.com/collections/free",d:"Transcriptions note à note gratuites (section Free). Y chercher les morceaux du répertoire avant de relever à l'oreille.",tag:"Partitions"},
+ {n:"TheDrumNinja — transcriptions",u:"https://thedrumninja.com/drum-transcriptions/",d:"Deuxième source de partitions et transcriptions gratuites, bien fournie en classic rock et funk.",tag:"Partitions"},
+ {n:"Vic Firth — 40 rudiments essentiels",u:"https://ae.vicfirth.com/education/40-essential-rudiments/",d:"Vidéos gratuites de référence pour chaque rudiment (Dr. John Wooton) + exercices d'application par niveaux. À consulter quand un rudiment coince — pas besoin d'y passer des heures.",tag:"Référence"},
+ {n:"Drumeo sur YouTube",u:"https://www.youtube.com/@Drumeo",d:"La chaîne gratuite : leçons complètes, breakdowns de grooves (funk, reggae, afrobeat, jazz), analyses de batteurs légendaires. Chercher « Drumeo + style » pour chaque bloc de la phase 2.",tag:"Gratuit"},
+ {n:"Moises (version gratuite)",u:"https://moises.ai/",d:"Coupe la batterie d'origine de n'importe quel morceau, ralentit sans changer la hauteur, affiche le BPM. La version gratuite suffit (quelques titres par mois) : choisir le morceau de la semaine.",tag:"Morceaux"},
+ {n:"Métronome",u:"https://apps.apple.com/fr/app/pro-metronome/id477960671",d:"Pro Metronome (gratuit) : subdivisions, accents, clic sur 2/4 seulement (exercice du J7). Le métronome de GrooveScribe dépanne aussi.",tag:"Gratuit"}
+];
+
+var TEMPOS = [
+ {n:"Frisé (doubles-croches)",c1:110,c2:150},
+ {n:"Paradiddle orchestré C5 ét.2 (doubles-croches)",c1:90,c2:130},
+ {n:"Groove funk ghosts G2 (propre 2 min)",c1:85,c2:110},
+ {n:"Ride swing + comping J1-J2 (noire)",c1:110,c2:160},
+ {n:"Groove rock croches (propre 5 min)",c1:130,c2:160}
+];
+
+var MILES = [
+ "23 juillet — 4 morceaux enchaînés enregistrés + grille C1 complète à 90 bpm",
+ "13 septembre (fin bloc A) — G2 + ouvertures 2 min à 95 bpm ; Cissy Strut au tempo",
+ "11 octobre (fin bloc B) — 12 mesures de swing à 140 avec comping improvisé",
+ "8 novembre (fin bloc C) — solo structuré 8 mesures + 8 fills en boucle à 110 bpm",
+ "6 décembre (fin bloc D) — médley reggae/afro-cubain/afrobeat/funk enregistré",
+ "Fin décembre — concert 6 morceaux + solo, comparé à l'enregistrement de juillet"
+];
+
+// ================= STOCKAGE =================
+var store = {};
+try { store = JSON.parse(localStorage.getItem("drumprog2") || "{}"); } catch(e) { store = {}; }
+function save(){ try { localStorage.setItem("drumprog2", JSON.stringify(store)); } catch(e) {} }
+
+// ================= RENDU =================
+function esc(s){ return s; }
+function chkHTML(key, dur, txt){
+  var done = store[key] ? " checked" : "";
+  var cls = store[key] ? "chk done" : "chk";
+  return '<label class="'+cls+'"><input type="checkbox" data-key="'+key+'"'+done+'>'+
+         '<span>'+(dur ? '<span class="dur">'+dur+'</span> — ' : '')+txt+'</span></label>';
+}
+function linkCodes(txt){
+  return txt.replace(/\b(Exos? )?([CFGJS][1-8])\b/g, function(m, p1, code){
+    return (p1||'') + '<span class="code">'+code+'</span>';
+  });
+}
+
+var html = '', i, j;
+
+for(i=0;i<P1.length;i++){
+  var day = P1[i];
+  html += '<div class="card"><h3>Jour '+day.j+' · '+day.d+'</h3><div class="sub">'+day.t+'</div>';
+  for(j=0;j<day.items.length;j++){
+    html += chkHTML('p1-'+day.j+'-'+j, day.items[j][0], linkCodes(day.items[j][1]));
+  }
+  html += '</div>';
+}
+document.getElementById("p1days").innerHTML = html;
+
+html = '';
+for(i=0;i<P2.length;i++){
+  var w = P2[i];
+  html += '<div class="card"><h3><span class="badge '+w.bc+'">Bloc '+w.b+'</span> Semaine '+w.s+' · '+w.d+'</h3>'+
+          '<div class="sub">'+w.t+'</div>';
+  for(j=0;j<w.obj.length;j++){
+    html += chkHTML('p2-'+w.s+'-'+j, '', linkCodes(w.obj[j]));
+  }
+  html += '</div>';
+}
+document.getElementById("p2weeks").innerHTML = html;
+
+html = '';
+for(i=0;i<EXOS.length;i++){
+  var grp = EXOS[i];
+  html += '<h2 class="blk">'+grp.g+'</h2>';
+  for(j=0;j<grp.items.length;j++){
+    var ex = grp.items[j];
+    html += '<div class="exo"><b class="t">'+ex.c+' — '+ex.t+'</b><br>'+ex.d;
+    if(ex.grid){ html += '<div class="grid">'+ex.grid.replace(/\n/g,'<br>')+'</div>'; }
+    html += '</div>';
+  }
+}
+document.getElementById("exolist").innerHTML = html;
+
+html = '';
+for(i=0;i<SONGS.length;i++){
+  var s = SONGS[i];
+  var stars = '';
+  for(j=0;j<4;j++){ stars += (j < s.n) ? '★' : '☆'; }
+  html += '<div class="card"><h3>'+(i+1)+'. '+s.t+' <span style="font-weight:400; color:#9aa3af">— '+s.a+'</span></h3>'+
+          '<div class="sub"><span class="badge '+s.cl+'">'+s.st+'</span> <span class="stars">'+stars+'</span></div>'+
+          '<p style="font-size:15px; margin:6px 0 4px;">'+s.w+'</p>'+
+          chkHTML('song-'+i, '', 'Maîtrisé au tempo réel, de bout en bout')+'</div>';
+}
+document.getElementById("songlist").innerHTML = html;
+
+html = '';
+for(i=0;i<RES.length;i++){
+  var r = RES[i];
+  html += '<div class="card"><h3><a href="'+r.u+'" target="_blank">'+r.n+'</a>'+
+          '<span class="badge b-g" style="float:right">'+r.tag+'</span></h3>'+
+          '<p style="font-size:15px; margin:6px 0;">'+r.d+'</p></div>';
+}
+document.getElementById("reslist").innerHTML = html;
+
+html = '';
+for(i=0;i<TEMPOS.length;i++){
+  var t = TEMPOS[i];
+  var v = store['bpm-'+i] || '';
+  html += '<tr><td>'+t.n+'</td>'+
+    '<td><input class="bpm" type="number" data-bpmkey="bpm-'+i+'" value="'+v+'" placeholder="—"></td>'+
+    '<td>'+t.c1+'</td><td>'+t.c2+'</td></tr>';
+}
+document.getElementById("tempoRows").innerHTML = html;
+
+html = '';
+for(i=0;i<MILES.length;i++){ html += chkHTML('mile-'+i, '', MILES[i]); }
+document.getElementById("milestones").innerHTML = html;
+
+// ================= INTERACTIONS =================
+function updateBars(){
+  var groups = [["p1","p1"],["p2","p2"]], g, boxes, done, k, pct;
+  for(g=0;g<groups.length;g++){
+    boxes = document.querySelectorAll('input[data-key^="'+groups[g][0]+'-"]');
+    done = 0;
+    for(k=0;k<boxes.length;k++){ if(boxes[k].checked) done++; }
+    pct = boxes.length ? Math.round(100*done/boxes.length) : 0;
+    document.getElementById(groups[g][1]+"bar").style.width = pct+"%";
+    document.getElementById(groups[g][1]+"pct").innerHTML = pct+" %";
+  }
+}
+document.addEventListener("change", function(e){
+  var el = e.target || e.srcElement;
+  if(el.getAttribute("data-key")){
+    store[el.getAttribute("data-key")] = el.checked;
+    var lab = el.parentNode;
+    if(el.checked){ lab.className = "chk done"; } else { lab.className = "chk"; }
+    save(); updateBars();
+  }
+  if(el.getAttribute("data-bpmkey")){
+    store[el.getAttribute("data-bpmkey")] = el.value; save();
+  }
+}, false);
+
+var navBtns = document.querySelectorAll("nav button");
+function activateTab(btn){
+  var k;
+  for(k=0;k<navBtns.length;k++){ navBtns[k].className = ""; }
+  var secs = document.querySelectorAll("main section");
+  for(k=0;k<secs.length;k++){ secs[k].className = ""; }
+  btn.className = "active";
+  document.getElementById(btn.getAttribute("data-tab")).className = "visible";
+  window.scrollTo(0,0);
+}
+for(i=0;i<navBtns.length;i++){
+  (function(btn){
+    btn.addEventListener("click", function(){ activateTab(btn); }, false);
+  })(navBtns[i]);
+}
+updateBars();
+</script>
+</body>
+</html>
